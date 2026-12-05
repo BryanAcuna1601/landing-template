@@ -3,7 +3,8 @@ import { siteConfig } from "../../data/siteConfig";
 import Container from "../Container/Container";
 
 function About() {
-  const { eyebrow, title, description, highlights, stats } = siteConfig.about;
+  const { eyebrow, title, description, image, highlights, stats } =
+    siteConfig.about;
 
   return (
     <section id="nosotros" className="scroll-mt-[70px] bg-gray-50 py-20">
@@ -30,17 +31,26 @@ function About() {
             </ul>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm"
-              >
-                <p className="text-4xl font-bold text-primary">{stat.value}</p>
-                <p className="mt-2 text-sm text-gray-600">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+          <img
+            src={image.src}
+            alt={image.alt}
+            width="1200"
+            height="800"
+            loading="lazy"
+            className="w-full rounded-2xl object-cover shadow-xl"
+          />
+        </div>
+
+        <div className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm"
+            >
+              <p className="text-4xl font-bold text-primary">{stat.value}</p>
+              <p className="mt-2 text-sm text-gray-600">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </Container>
     </section>

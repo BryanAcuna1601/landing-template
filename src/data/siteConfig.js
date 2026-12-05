@@ -1,3 +1,5 @@
+import heroImage from "../assets/images/hero.webp";
+import aboutImage from "../assets/images/about.webp";
 import {
   TrendingUp,
   Wrench,
@@ -26,6 +28,10 @@ export const siteConfig = {
       "Un texto breve que explica qué ofreces y por qué el visitante debería confiar en ti.",
     primaryCta: { label: "Cotizar ahora", href: "#contacto" },
     secondaryCta: { label: "Ver servicios", href: "#servicios" },
+    image: {
+      src: heroImage,
+      alt: "Equipo de profesionales trabajando junto a un computador",
+    },
   },
   services: {
     title: "Nuestros servicios",
@@ -68,6 +74,10 @@ export const siteConfig = {
     title: "Un equipo comprometido con tus resultados",
     description:
       "Aquí cuentas brevemente quién eres, cómo trabajas y qué te diferencia de los demás. Mantén el texto claro y directo, de dos o tres líneas.",
+    image: {
+      src: aboutImage,
+      alt: "Consultor estrechando la mano de un cliente en una sala de reuniones",
+    },
     highlights: [
       "Atención cercana y personalizada",
       "Procesos claros y transparentes",
