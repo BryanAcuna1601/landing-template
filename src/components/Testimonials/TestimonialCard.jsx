@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 
-function TestimonialCard({ quote, name, role, rating }) {
+function TestimonialCard({ quote, name, role, rating, avatar }) {
   const initials = name
     .split(" ")
     .map((word) => word[0])
@@ -18,9 +18,20 @@ function TestimonialCard({ quote, name, role, rating }) {
       <blockquote className="mt-4 flex-1 text-gray-700">“{quote}”</blockquote>
 
       <figcaption className="mt-6 flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
-          {initials}
-        </span>
+        {avatar ? (
+          <img
+            src={avatar}
+            alt=""
+            width="200"
+            height="200"
+            loading="lazy"
+            className="h-11 w-11 shrink-0 rounded-full object-cover"
+          />
+        ) : (
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+            {initials}
+          </span>
+        )}
         <div>
           <p className="font-semibold text-gray-900">{name}</p>
           <p className="text-sm text-gray-500">{role}</p>

@@ -1,5 +1,9 @@
 import heroImage from "../assets/images/hero.webp";
 import aboutImage from "../assets/images/about.webp";
+import avatar1 from "../assets/images/avatar-1.webp";
+import avatar2 from "../assets/images/avatar-2.webp";
+import avatar3 from "../assets/images/avatar-3.webp";
+
 import {
   TrendingUp,
   Wrench,
@@ -100,6 +104,7 @@ export const siteConfig = {
         name: "Nombre Apellido",
         role: "Cargo, Empresa",
         rating: 5,
+        avatar: avatar1,
       },
       {
         quote:
@@ -107,6 +112,7 @@ export const siteConfig = {
         name: "Nombre Apellido",
         role: "Cargo, Empresa",
         rating: 5,
+        avatar: avatar2,
       },
       {
         quote:
@@ -114,6 +120,7 @@ export const siteConfig = {
         name: "Nombre Apellido",
         role: "Cargo, Empresa",
         rating: 5,
+        avatar: avatar3,
       },
     ],
   },
