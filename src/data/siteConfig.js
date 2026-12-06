@@ -162,6 +162,11 @@ export const siteConfig = {
     submitLabel: "Enviar mensaje",
     successMessage: "¡Gracias! Recibimos tu mensaje y te contactaremos pronto.",
   },
+  whatsapp: {
+    phone: "56912345678",
+    message: "Hola, me gustaría cotizar un servicio.",
+    label: "Escríbenos por WhatsApp",
+  },
   footer: {
     description:
       "Una frase corta que resume lo que haces y a quién ayudas, en una o dos líneas.",
