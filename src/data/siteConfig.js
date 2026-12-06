@@ -160,7 +160,11 @@ export const siteConfig = {
       { icon: MapPin, label: "Ubicación", value: "Ciudad, País" },
     ],
     submitLabel: "Enviar mensaje",
+    sendingLabel: "Enviando...",
     successMessage: "¡Gracias! Recibimos tu mensaje y te contactaremos pronto.",
+    errorMessage:
+      "No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.",
+    accessKey: "14842666-43d2-43ac-ae51-6b2b64550ede",
   },
   whatsapp: {
     phone: "56950180119",

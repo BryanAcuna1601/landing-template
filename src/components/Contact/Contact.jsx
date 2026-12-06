@@ -4,29 +4,62 @@ import Container from "../Container/Container";
 import Reveal from "../Reveal/Reveal";
 import SectionHeading from "../SectionHeading/SectionHeading";
 
-const emptyForm = { name: "", email: "", message: "" };
+const emptyForm = { name: "", email: "", message: "", botcheck: false };
 
 const inputStyles =
   "w-full rounded-md border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
 
 function Contact() {
-  const { title, subtitle, info, submitLabel, successMessage } =
-    siteConfig.contact;
+  const {
+    title,
+    subtitle,
+    info,
+    submitLabel,
+    sendingLabel,
+    successMessage,
+    errorMessage,
+    accessKey,
+  } = siteConfig.contact;
 
   const [values, setValues] = useState(emptyForm);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
   const handleChange = (e) => {
-    setValues({ ...values, [e.target.name]: e.target.value });
-    setSent(false);
+    const { name, type, checked, value } = e.target;
+    setValues({ ...values, [name]: type === "checkbox" ? checked : value });
+    if (status !== "sending") setStatus("idle");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Aquí se conectará el backend más adelante.
-    console.log("Datos del formulario:", values);
-    setSent(true);
-    setValues(emptyForm);
+    setStatus("sending");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Nuevo mensaje desde ${siteConfig.brand}`,
+          from_name: siteConfig.brand,
+          ...values,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setStatus("success");
+        setValues(emptyForm);
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -111,16 +144,40 @@ function Contact() {
                 />
               </div>
 
+              {/* Campo trampa anti-spam: las personas no lo ven, los robots sí lo marcan */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={values.botcheck}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+              />
+
               <button
                 type="submit"
-                className="w-full rounded-md bg-primary px-6 py-3 font-medium text-white hover:bg-primary-dark"
+                disabled={status === "sending"}
+                className="w-full rounded-md bg-primary px-6 py-3 font-medium text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {submitLabel}
+                {status === "sending" ? sendingLabel : submitLabel}
               </button>
 
-              {sent && (
-                <p className="rounded-md bg-green-50 px-4 py-3 text-sm text-green-700">
+              {status === "success" && (
+                <p
+                  role="status"
+                  className="rounded-md bg-green-50 px-4 py-3 text-sm text-green-700"
+                >
                   {successMessage}
+                </p>
+              )}
+
+              {status === "error" && (
+                <p
+                  role="alert"
+                  className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700"
+                >
+                  {errorMessage}
                 </p>
               )}
             </form>
