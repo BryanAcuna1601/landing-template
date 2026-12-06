@@ -37,8 +37,8 @@ function Footer() {
             <p className="font-semibold text-white">Contacto</p>
             <ul className="mt-4 space-y-3 text-sm">
               {contact.info.map(({ icon: Icon, label, value }) => (
-                <li key={label} className="flex items-center gap-3">
-                  <Icon className="h-4 w-4 shrink-0 text-primary" />
+                <li key={label} className="flex items-start gap-3">
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span>{value}</span>
                 </li>
               ))}
@@ -56,6 +56,16 @@ function Footer() {
                 allowFullScreen
                 className="mt-4 h-48 w-full rounded-lg border-0"
               />
+              {map.address && (
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(map.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-sm text-gray-300 underline hover:text-white"
+                >
+                  Cómo llegar
+                </a>
+              )}
             </div>
           )}
         </div>
