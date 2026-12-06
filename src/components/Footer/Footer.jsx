@@ -3,13 +3,16 @@ import Container from "../Container/Container";
 
 function Footer() {
   const { brand, nav, contact, footer } = siteConfig;
-  const { credit } = footer;
+  const { credit, map } = footer;
   const year = new Date().getFullYear();
+  const hasMap = Boolean(map?.embedUrl);
+
+  const gridCols = hasMap ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
 
   return (
     <footer className="bg-gray-900 text-gray-300">
       <Container className="py-14">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className={`grid gap-10 ${gridCols}`}>
           <div>
             <p className="text-2xl font-bold text-white">{brand}</p>
             <p className="mt-4 max-w-xs text-sm text-gray-400">
@@ -41,6 +44,20 @@ function Footer() {
               ))}
             </ul>
           </div>
+
+          {hasMap && (
+            <div>
+              <p className="font-semibold text-white">Ubicación</p>
+              <iframe
+                src={map.embedUrl}
+                title={map.title}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="mt-4 h-48 w-full rounded-lg border-0"
+              />
+            </div>
+          )}
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-gray-800 pt-6 text-sm text-gray-500 md:flex-row">
