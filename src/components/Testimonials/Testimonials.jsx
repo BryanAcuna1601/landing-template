@@ -1,5 +1,6 @@
 import { siteConfig } from "../../data/siteConfig";
 import Container from "../Container/Container";
+import Reveal from "../Reveal/Reveal";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import TestimonialCard from "./TestimonialCard";
 
@@ -13,7 +14,9 @@ function Testimonials() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
-            <TestimonialCard key={index} {...item} />
+            <Reveal key={index} delay={(index % 3) * 100} className="h-full">
+              <TestimonialCard {...item} />
+            </Reveal>
           ))}
         </div>
       </Container>
