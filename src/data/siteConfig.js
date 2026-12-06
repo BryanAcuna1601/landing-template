@@ -163,7 +163,7 @@ export const siteConfig = {
     successMessage: "¡Gracias! Recibimos tu mensaje y te contactaremos pronto.",
   },
   whatsapp: {
-    phone: "56912345678",
+    phone: "56950180119",
     message: "Hola, me gustaría cotizar un servicio.",
     label: "Escríbenos por WhatsApp",
   },
