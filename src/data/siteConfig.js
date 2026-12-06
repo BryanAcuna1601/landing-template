@@ -170,6 +170,7 @@ export const siteConfig = {
     errorMessage:
       "No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.",
     accessKey: "14842666-43d2-43ac-ae51-6b2b64550ede",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbxirmrqM4_XPQNgmwd4XdC7AQiJjF0T8c7eXGI1F9jjq5bS9yIgcrCAvuyh4fyb_mZ-8A/exec",
   },
   whatsapp: {
     phone: "56950180119",

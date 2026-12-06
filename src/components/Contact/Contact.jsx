@@ -19,6 +19,7 @@ function Contact() {
     successMessage,
     errorMessage,
     accessKey,
+    sheetUrl,
   } = siteConfig.contact;
 
   const [values, setValues] = useState(emptyForm);
@@ -30,34 +31,48 @@ function Contact() {
     if (status !== "sending") setStatus("idle");
   };
 
+  const sendToEmail = () =>
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: `Nuevo mensaje desde ${siteConfig.brand}`,
+        from_name: siteConfig.brand,
+        ...values,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => Boolean(data.success))
+      .catch(() => false);
+
+  const sendToSheet = () => {
+    if (!sheetUrl || !sheetUrl.startsWith("https://")) return Promise.resolve(false);
+
+    return fetch(sheetUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ ...values, source: siteConfig.brand }),
+    })
+      .then(() => true)
+      .catch(() => false);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("sending");
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `Nuevo mensaje desde ${siteConfig.brand}`,
-          from_name: siteConfig.brand,
-          ...values,
-        }),
-      });
+    // Se envía a los dos destinos a la vez; basta con que uno guarde el mensaje
+    const [emailOk, sheetOk] = await Promise.all([sendToEmail(), sendToSheet()]);
 
-      const data = await response.json();
-
-      if (data.success) {
-        setStatus("success");
-        setValues(emptyForm);
-      } else {
-        setStatus("error");
-      }
-    } catch {
+    if (emailOk || sheetOk) {
+      setStatus("success");
+      setValues(emptyForm);
+    } else {
       setStatus("error");
     }
   };
@@ -70,17 +85,37 @@ function Contact() {
         <Reveal>
           <div className="grid gap-12 lg:grid-cols-2">
             <ul className="space-y-6">
-              {info.map(({ icon: Icon, label, value }) => (
-                <li key={label} className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                    <Icon className="h-6 w-6 text-primary" />
-                  </span>
-                  <div>
-                    <p className="text-sm text-gray-500">{label}</p>
-                    <p className="font-medium text-gray-900">{value}</p>
-                  </div>
-                </li>
-              ))}
+              {info.map(({ icon: Icon, label, value, href }) => {
+                const content = (
+                  <>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <Icon className="h-6 w-6 text-primary" />
+                    </span>
+                    <div>
+                      <p className="text-sm text-gray-500">{label}</p>
+                      <p className="font-medium text-gray-900">{value}</p>
+                    </div>
+                  </>
+                );
+
+                return (
+                  <li key={label}>
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="flex items-center gap-4 transition hover:opacity-75"
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-4">{content}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
 
             <form
