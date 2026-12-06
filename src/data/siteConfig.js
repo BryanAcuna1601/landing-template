@@ -157,7 +157,12 @@ export const siteConfig = {
     info: [
       { icon: Mail, label: "Correo", value: "contacto@mimarca.com" },
       { icon: Phone, label: "Teléfono", value: "+00 0000 0000" },
-      { icon: MapPin, label: "Ubicación", value: "Calle 123, Comuna, Ciudad" },
+      {
+        icon: MapPin,
+        label: "Ubicación",
+        value:
+          "Club Hípico 4676, 8460445 Pedro Aguirre Cerda, Región Metropolitana, Chile",
+      },
     ],
     submitLabel: "Enviar mensaje",
     sendingLabel: "Enviando...",
@@ -182,9 +187,10 @@ export const siteConfig = {
     },
     map: {
       title: "Ubicación en Google Maps",
-      address: "Calle 123, Comuna, Ciudad",
+      address:
+        "Club Hípico 4676, 8460445 Pedro Aguirre Cerda, Región Metropolitana, Chile",
       embedUrl:
-        "https://www.google.com/maps/embed?pb=...tu dirección completa de antes...",
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2240.751426654369!2d-70.6691898928085!3d-33.490557189495505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662dad54ac6d911%3A0x54c4b781713f2d74!2sN%C3%BAcleo%20Ochagavia%20%7C%20Arriendo%20Oficinas%20y%20Mini%20Bodegas%20Pedro%20Aguirre%20Cerda!5e0!3m2!1ses-419!2scl!4v1796535812496!5m2!1ses-419!2scl",
     },
   },
 };
