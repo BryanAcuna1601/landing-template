@@ -156,7 +156,7 @@ export const siteConfig = {
       "Déjanos tus datos y te responderemos a la brevedad con una propuesta.",
     info: [
       { icon: Mail, label: "Correo", value: "contacto@mimarca.com" },
-      { icon: Phone, label: "Teléfono", value: "+00 0000 0000" },
+      { icon: Phone, label: "Teléfono", value: "+569 1234 5678", href: "tel:+56912345678"},
       {
         icon: MapPin,
         label: "Ubicación",
