@@ -69,6 +69,8 @@ function Header() {
         </a>
 
         <nav
+          id="main-nav"
+          aria-label="Navegación principal"
           className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[70px] flex-col gap-4 border-b border-gray-200 bg-white p-5 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}
         >
           {nav.map((item) => {
@@ -100,12 +102,14 @@ function Header() {
         </nav>
 
         <button
+          type="button"
           className="text-2xl md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Abrir menú"
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuOpen}
+          aria-controls="main-nav"
         >
-          {menuOpen ? "✕" : "☰"}
+          <span aria-hidden="true">{menuOpen ? "✕" : "☰"}</span>
         </button>
       </Container>
     </header>

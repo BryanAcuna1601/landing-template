@@ -7,7 +7,7 @@ import SectionHeading from "../SectionHeading/SectionHeading";
 const emptyForm = { name: "", email: "", message: "", botcheck: false };
 
 const inputStyles =
-  "w-full rounded-md border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "w-full rounded-md border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 function Contact() {
   const {
@@ -27,12 +27,20 @@ function Contact() {
 
   const handleChange = (e) => {
     const { name, type, checked, value } = e.target;
-    setValues({ ...values, [name]: type === "checkbox" ? checked : value });
+    setValues((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
     if (status !== "sending") setStatus("idle");
   };
 
-  const sendToEmail = () =>
-    fetch("https://api.web3forms.com/submit", {
+  const sendToEmail = () => {
+    if (!accessKey) {
+      console.error("Falta VITE_WEB3FORMS_ACCESS_KEY");
+      return Promise.resolve(false);
+    }
+
+    return fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -44,13 +52,17 @@ function Contact() {
         from_name: siteConfig.brand,
         ...values,
       }),
+      signal: AbortSignal.timeout(15000),
     })
       .then((response) => response.json())
       .then((data) => Boolean(data.success))
       .catch(() => false);
+  };
 
   const sendToSheet = () => {
-    if (!sheetUrl || !sheetUrl.startsWith("https://")) return Promise.resolve(false);
+    if (!sheetUrl || !sheetUrl.startsWith("https://")) {
+      return Promise.resolve(false);
+    }
 
     return fetch(sheetUrl, {
       method: "POST",
@@ -64,12 +76,20 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Honeypot: si un bot marcó la casilla, simulamos éxito y no enviamos nada
+    if (values.botcheck) {
+      setStatus("success");
+      setValues(emptyForm);
+      return;
+    }
+
     setStatus("sending");
 
-    // Se envía a los dos destinos a la vez; basta con que uno guarde el mensaje
-    const [emailOk, sheetOk] = await Promise.all([sendToEmail(), sendToSheet()]);
+    const emailOk = await sendToEmail(); // el correo decide el resultado
+    sendToSheet(); // respaldo en Google Sheets; no decide el resultado
 
-    if (emailOk || sheetOk) {
+    if (emailOk) {
       setStatus("success");
       setValues(emptyForm);
     } else {
@@ -133,6 +153,7 @@ function Contact() {
                   id="name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={values.name}
                   onChange={handleChange}
@@ -152,6 +173,7 @@ function Contact() {
                   id="email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={values.email}
                   onChange={handleChange}
@@ -199,12 +221,9 @@ function Contact() {
               </button>
 
               {status === "success" && (
-                <p
-                  role="status"
-                  className="rounded-md bg-green-50 px-4 py-3 text-sm text-green-700"
-                >
+                <output className="block rounded-md bg-green-50 px-4 py-3 text-sm text-green-700">
                   {successMessage}
-                </p>
+                </output>
               )}
 
               {status === "error" && (

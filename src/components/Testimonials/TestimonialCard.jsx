@@ -9,9 +9,14 @@ function TestimonialCard({ quote, name, role, rating, avatar }) {
 
   return (
     <figure className="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <div className="flex gap-1" aria-label={`${rating} de 5 estrellas`}>
+      <div className="flex gap-1">
+        <span className="sr-only">{`${rating} de 5 estrellas`}</span>
         {Array.from({ length: rating }).map((_, i) => (
-          <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+          <Star
+            key={i}
+            aria-hidden="true"
+            className="h-5 w-5 fill-amber-400 text-amber-400"
+          />
         ))}
       </div>
 
@@ -28,7 +33,10 @@ function TestimonialCard({ quote, name, role, rating, avatar }) {
             className="h-11 w-11 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+          <span
+            aria-hidden="true"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary"
+          >
             {initials}
           </span>
         )}

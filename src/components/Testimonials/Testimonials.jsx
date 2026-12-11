@@ -14,7 +14,11 @@ function Testimonials() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
-            <Reveal key={index} delay={(index % 3) * 100} className="h-full">
+            <Reveal
+              key={item.quote ?? `${item.name}-${index}`}
+              delay={(index % 3) * 100}
+              className="h-full"
+            >
               <TestimonialCard {...item} />
             </Reveal>
           ))}

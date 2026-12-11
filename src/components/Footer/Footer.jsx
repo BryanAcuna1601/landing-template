@@ -1,10 +1,12 @@
 import { siteConfig } from "../../data/siteConfig";
 import Container from "../Container/Container";
 
+const currentYear = new Date().getFullYear();
+
 function Footer() {
   const { brand, nav, contact, footer } = siteConfig;
   const { credit, map } = footer;
-  const year = new Date().getFullYear();
+  const year = currentYear;
   const hasMap = Boolean(map?.embedUrl);
 
   const gridCols = hasMap ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";

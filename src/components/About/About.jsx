@@ -24,7 +24,7 @@ function About() {
               {highlights.map((text) => (
                 <li key={text} className="flex items-center gap-3">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                    <Check className="h-4 w-4 text-primary" />
+                    <Check aria-hidden="true" className="h-4 w-4 text-primary" />
                   </span>
                   <span className="text-gray-700">{text}</span>
                 </li>
@@ -37,7 +37,7 @@ function About() {
               src={image.src}
               alt={image.alt}
               width="1200"
-              height="800"
+              height="675"
               loading="lazy"
               className="w-full rounded-2xl object-cover shadow-xl"
             />

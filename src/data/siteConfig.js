@@ -16,6 +16,9 @@ import {
   MapPin,
 } from "lucide-react";
 
+const phone = "56912345678"; // internacional, sin "+" ni espacios
+const address = "Av. Ejemplo 1234, Santiago, Región Metropolitana, Chile";
+
 export const siteConfig = {
   brand: "MiMarca",
   nav: [
@@ -155,17 +158,22 @@ export const siteConfig = {
     subtitle:
       "Déjanos tus datos y te responderemos a la brevedad con una propuesta.",
     info: [
-      { icon: Mail, label: "Correo", value: "contacto@mimarca.com" },
+      {
+        icon: Mail,
+        label: "Correo",
+        value: "contacto@mimarca.com",
+        href: "mailto:contacto@mimarca.com",
+      },
       {
         icon: Phone,
         label: "Teléfono",
         value: "+569 1234 5678",
-        href: "tel:+56912345678",
+        href: `tel:+${phone}`,
       },
       {
         icon: MapPin,
         label: "Ubicación",
-        value: "Av. Ejemplo 1234, Santiago, Región Metropolitana, Chile",
+        value: address,
       },
     ],
     submitLabel: "Enviar mensaje",
@@ -177,7 +185,7 @@ export const siteConfig = {
     sheetUrl: import.meta.env.VITE_GOOGLE_SHEET_URL ?? "",
   },
   whatsapp: {
-    phone: "56912345678",
+    phone,
     message: "Hola, me gustaría cotizar un servicio.",
     label: "Escríbenos por WhatsApp",
   },
@@ -192,7 +200,7 @@ export const siteConfig = {
     },
     map: {
       title: "Ubicación en Google Maps",
-      address: "Av. Ejemplo 1234, Santiago, Región Metropolitana, Chile",
+      address,
       embedUrl: "", // Reemplazar con el iframe src del cliente o un embed genérico de Santiago
     },
   },

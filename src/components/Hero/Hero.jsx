@@ -33,7 +33,7 @@ function Hero() {
           src={image.src}
           alt={image.alt}
           width="1200"
-          height="900"
+          height="675"
           fetchPriority="high"
           className="mx-auto w-full max-w-xl rounded-2xl object-cover shadow-xl"
         />
