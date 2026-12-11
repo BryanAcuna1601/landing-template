@@ -156,12 +156,16 @@ export const siteConfig = {
       "Déjanos tus datos y te responderemos a la brevedad con una propuesta.",
     info: [
       { icon: Mail, label: "Correo", value: "contacto@mimarca.com" },
-      { icon: Phone, label: "Teléfono", value: "+569 1234 5678", href: "tel:+56912345678"},
+      {
+        icon: Phone,
+        label: "Teléfono",
+        value: "+569 1234 5678",
+        href: "tel:+56912345678",
+      },
       {
         icon: MapPin,
         label: "Ubicación",
-        value:
-          "Club Hípico 4676, 8460445 Pedro Aguirre Cerda, Región Metropolitana, Chile",
+        value: "Av. Ejemplo 1234, Santiago, Región Metropolitana, Chile",
       },
     ],
     submitLabel: "Enviar mensaje",
@@ -169,11 +173,11 @@ export const siteConfig = {
     successMessage: "¡Gracias! Recibimos tu mensaje y te contactaremos pronto.",
     errorMessage:
       "No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.",
-    accessKey: "14842666-43d2-43ac-ae51-6b2b64550ede",
-    sheetUrl: "https://script.google.com/macros/s/AKfycbxirmrqM4_XPQNgmwd4XdC7AQiJjF0T8c7eXGI1F9jjq5bS9yIgcrCAvuyh4fyb_mZ-8A/exec",
+    accessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? "",
+    sheetUrl: import.meta.env.VITE_GOOGLE_SHEET_URL ?? "",
   },
   whatsapp: {
-    phone: "56950180119",
+    phone: "56912345678",
     message: "Hola, me gustaría cotizar un servicio.",
     label: "Escríbenos por WhatsApp",
   },
@@ -188,10 +192,8 @@ export const siteConfig = {
     },
     map: {
       title: "Ubicación en Google Maps",
-      address:
-        "Club Hípico 4676, 8460445 Pedro Aguirre Cerda, Región Metropolitana, Chile",
-      embedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2240.751426654369!2d-70.6691898928085!3d-33.490557189495505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662dad54ac6d911%3A0x54c4b781713f2d74!2sN%C3%BAcleo%20Ochagavia%20%7C%20Arriendo%20Oficinas%20y%20Mini%20Bodegas%20Pedro%20Aguirre%20Cerda!5e0!3m2!1ses-419!2scl!4v1796535812496!5m2!1ses-419!2scl",
+      address: "Av. Ejemplo 1234, Santiago, Región Metropolitana, Chile",
+      embedUrl: "", // Reemplazar con el iframe src del cliente o un embed genérico de Santiago
     },
   },
 };

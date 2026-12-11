@@ -37,8 +37,11 @@ function Footer() {
             <p className="font-semibold text-white">Contacto</p>
             <ul className="mt-4 space-y-3 text-sm">
               {contact.info.map(({ icon: Icon, label, value }) => (
-                <li key={label} className="flex items-start gap-3">
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <li key={`${label}-${value}`} className="flex items-start gap-3">
+                  <Icon
+                    aria-hidden="true"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                  />
                   <span>{value}</span>
                 </li>
               ))}
@@ -70,7 +73,7 @@ function Footer() {
           )}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-gray-800 pt-6 text-sm text-gray-500 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-gray-800 pt-6 text-sm text-gray-400 md:flex-row">
           <p>
             © {year} {brand}. {footer.legal}
           </p>
